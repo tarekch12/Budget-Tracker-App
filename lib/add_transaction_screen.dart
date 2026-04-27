@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/adapters.dart';
+import 'package:provider/provider.dart';
+import 'package:workshop_app/provider_app.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -11,15 +12,7 @@ class AddTransactionScreen extends StatefulWidget {
 class _AddTransactionScreenState extends State<AddTransactionScreen> {
   TextEditingController titleController = .new();
   TextEditingController amountController = .new();
-  final box = Hive.box('budget');
   bool dropValue = false;
-  void saveTransaction() {
-    box.add({
-      'title': titleController.text,
-      'amount': amountController.text,
-      'isIncome': dropValue,
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +101,14 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                             borderRadius: BorderRadius.circular(14),
                           ),
                         ),
-                        onPressed: saveTransaction,
+                        onPressed: () {
+                          context.read<ProviderApp>().saveTransaction(
+                            titleController.text,
+                            amountController.text,
+                            dropValue,
+                          );
+                          Navigator.pop(context);
+                        },
                         label: const Text("Save"),
                       ),
                     ),

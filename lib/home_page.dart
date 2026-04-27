@@ -1,8 +1,10 @@
 // lib/home_page.dart
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:provider/provider.dart';
 import 'package:workshop_app/add_transaction_screen.dart';
 import 'package:workshop_app/list_item.dart';
+import 'package:workshop_app/provider_app.dart';
 import 'package:workshop_app/stat_container.dart';
 
 class HomePage extends StatelessWidget {
@@ -10,8 +12,8 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final box = Hive.box('budget');
-    final transactions = box.values.toList();
+    final provider = context.watch<ProviderApp>();
+    final transactions = provider.transaction;
     return Scaffold(
       appBar: AppBar(title: const Text("Budget Tracker")),
       body: Padding(
